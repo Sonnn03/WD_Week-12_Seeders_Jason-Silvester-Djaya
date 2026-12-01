@@ -56,10 +56,8 @@ class BlogSeeder extends Seeder
 
         foreach ($blogs as $blog) {
 
-        // Mengambil user secara random
         $user = User::inRandomOrder()->first();
 
-        // Jika belum ada user, buat user baru
         if (!$user) {
             $user = User::factory()->create([
                 'name' => 'Admin Blog',

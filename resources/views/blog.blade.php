@@ -21,7 +21,7 @@
                             </time>
                             <span>&bull;</span>
                         <span>
-                            Oleh: {{ $blog->user_name }}
+                            Oleh: {{ $blog->user->name }}
                         </span>
                         </div>
                         <h2 class="text-xl font-bold text-slate-900 dark:text-slate-50 mb-2 leading-tight">

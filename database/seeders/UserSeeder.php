@@ -9,19 +9,16 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Jason',
-            'email' => 'jason@gmail.com',
-        ]);
+        $users = [
+            ['name' => 'Jason', 'email' => 'jason@gmail.com'],
+            ['name' => 'Chris', 'email' => 'chris@gmail.com'],
+            ['name' => 'Kevin', 'email' => 'kevin@gmail.com'],
+        ];
 
-        User::factory()->create([
-            'name' => 'Chris',
-            'email' => 'chris@gmail.com',
-        ]);
-
-        User::factory()->create([
-            'name' => 'Kevin',
-            'email' => 'kevin@gmail.com',
-        ]);
+        foreach ($users as $user) {
+            if (!User::where('email', $user['email'])->exists()) {
+                User::factory()->create($user);
+            }
+        }
     }
 }

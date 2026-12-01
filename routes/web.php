@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
+use App\Models\Blog;
 use App\Models\Post;
 
 // HOME
@@ -38,15 +39,9 @@ Route::get('/about', function () {
 });
 
 // BLOG
-// BLOG
 Route::get('/blog', function () {
-    $blogs = DB::table('table_blog')
-        ->join('users', 'table_blog.user_id', '=', 'users.id')
-        ->select(
-            'table_blog.*',
-            'users.name as user_name'
-        )
-        ->orderByDesc('table_blog.tanggal_terbit')
+    $blogs = Blog::with('user')
+        ->orderByDesc('tanggal_terbit')
         ->get();
 
     return View::make('blog', [
